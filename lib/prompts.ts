@@ -191,14 +191,24 @@ export function buildBaselineMessages(draft: string): ChatMessage[] {
   return [{ role: "user", content: draft }];
 }
 
-export function buildHumanizerPrompt(draft: string): string {
+export function buildHumanizerPrompt(
+  draft: string,
+  audience: Audience = "general",
+): string {
+  const register =
+    audience === "academic"
+      ? `Keep a formal dissertation register. Rewrite first-person "we" and direct "you" into impersonal academic phrasing where the draft does not quote them.
+
+`
+      : "";
+
   return `Rewrite the text below so it reads like a person wrote it, not a language model.
 
-Reorganize it as you see fit. Vary sentence length on purpose. Cut hedging,
+${register}Reorganize it as you see fit. Vary sentence length on purpose. Cut hedging,
 throat-clearing, and any sentence that only announces what comes next.
 Prefer the concrete word over the abstract one. It is fine to sound uneven.
 
-Every fact, number, unit, date, name and quotation must survive unchanged.
+Every fact, number, unit, date, name, citation and quotation must survive unchanged.
 
 ${draft.trim()}
 

@@ -269,7 +269,7 @@ export async function executeRewrite(
   ) {
     const result = await complete(
       prepared.connection,
-      buildHumanizerPrompt(input.draft),
+      buildHumanizerPrompt(input.draft, input.audience),
       {
         temperature: prepared.temperature,
         maxTokens,
