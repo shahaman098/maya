@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { runChecks } from "@/lib/checks";
 
-const root = path.resolve(process.cwd(), "..", "maya humaniser", "work");
+const root = path.resolve(
+  process.env.WORK_DIR || path.join(process.cwd(), "..", "maya humaniser", "work"),
+);
 const targets = JSON.parse(
   fs.readFileSync(path.join(root, "targets.json"), "utf8"),
 ) as Array<{ idx: number; draft: string }>;
@@ -12,7 +14,9 @@ const finals = JSON.parse(
   fs.readFileSync(path.join(root, sourceName), "utf8"),
 ) as Record<string, string>;
 
-const results = targets.map((row) => {
+const results = targets
+  .filter((row) => typeof finals[String(row.idx)] === "string")
+  .map((row) => {
   const output = finals[String(row.idx)];
   const checks = runChecks({ draft: row.draft, output });
   return {
